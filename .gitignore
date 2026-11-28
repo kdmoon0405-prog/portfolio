@@ -1,0 +1,17 @@
+# Python & Build Artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local sync helpers (keep repo clean)
+sync_projects.bat
+sync_projects.ps1

@@ -1,0 +1,29 @@
+# Pin an official Flutter release tag so the SDK reports a valid version and
+# dependency resolution stays reproducible.
+FROM debian:bookworm-slim AS flutter-build
+ARG FLUTTER_VERSION=3.47.2
+ARG API_BASE=
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      ca-certificates curl git unzip xz-utils zip libglu1-mesa \
+    && rm -rf /var/lib/apt/lists/*
+RUN git clone --depth 1 --branch ${FLUTTER_VERSION} \
+    https://github.com/flutter/flutter.git /opt/flutter
+ENV PATH=/opt/flutter/bin:/opt/flutter/bin/cache/dart-sdk/bin:${PATH}
+WORKDIR /src/app
+COPY app/pubspec.yaml app/pubspec.lock ./
+RUN flutter pub get
+COPY app/ ./
+RUN flutter build web --release --dart-define=API_BASE=${API_BASE}
+
+FROM python:3.12-slim
+RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+WORKDIR /repo
+COPY psepipe_v3_seam/ psepipe_v3_seam/
+COPY server/requirements.txt server/requirements.txt
+RUN pip install --no-cache-dir -r server/requirements.txt
+COPY server/ server/
+COPY --from=flutter-build /src/app/build/web app/build/web/
+ENV PYTHONPATH=/repo/server:/repo/psepipe_v3_seam \
+    PYTHONUNBUFFERED=1
+WORKDIR /repo/server
