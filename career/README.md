@@ -39,7 +39,7 @@
 
 ### 핵심 구현 및 성과
 - `original → deterministic degradation → optional restoration → anomaly detector → metrics` 재현 가능 벤치마크 파이프라인 구축(146 Commits).
-- MVTec AD, VisA PCB 공개 데이터셋뿐 아니라 스마트폰으로 직접 촬영한 **실제 그래픽카드 PCB 기판(대체 조명 조건 포함)**까지 평가 범위를 확장.
+- MVTec AD, VisA PCB 공개 데이터셋뿐 아니라 스마트폰으로 직접 촬영한 **실제 그래픽카드 PCB 기판**(대체 조명 조건 포함)까지 평가 범위를 확장.
 - 56 px 열화 입력에서 원본 Anomaly Map 기준 **AU-PRO 0.49 → SwinIR x4 복원 적용 시 AU-PRO 0.85**로 회복된 사례 등 복원 모델·열화 조건별 정량 비교 체계 확립.
 
 ---
@@ -63,7 +63,7 @@
 - **기술 스택:** Python, ONNX, Depth Anything V2, OpenCV, SciPy (Nonlinear Least Squares), Google Colab
 
 ### 핵심 구현 및 성과
-- **문제 해결:** Depth Anything V2의 상대 깊이 출력(`z_raw`)을 실제 물리 거리로 쓰면 큰 오차가 발생하는 원인을 카메라 내참수·환경 차이로 진단하고, 재학습 대신 **실험 기반 비선형 역함수 캘리브레이션(`d = a/(z_med + b) + c`)**을 설계.
+- **문제 해결:** Depth Anything V2의 상대 깊이 출력(`z_raw`)을 실제 물리 거리로 쓰면 큰 오차가 발생하는 원인을 카메라 내참수·환경 차이로 진단하고, 재학습 대신 **실험 기반 비선형 역함수 캘리브레이션**(`d = a/(z_med + b) + c`)을 설계.
 - **데이터 및 전처리:** Galaxy S22 삼각대 고정 촬영(0.3–2.0m 구간 실측 데이터셋 구축), 7×10 체커보드 OpenCV 내참수 추정(RMS reprojection error 3.6 mm), 21×21 ROI 중앙값으로 노이즈 억제.
 - **정량 성과:** 테스트셋(0.4–2.0m) 기준 보정 전 대비 **MAE 15.1cm → 8.0cm (47%↓)**, **RMSE 27.3cm → 10.4cm (62%↓)**, **Max Error 79.9cm → 20.1cm (75%↓)**. **학과 학술제 동상** 및 **KCS 2026 포스터 발표**.
 
