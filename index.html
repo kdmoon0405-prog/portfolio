@@ -106,6 +106,7 @@
       <div class="meta">
         <span>Email: <a href="mailto:kdmoon0405@gmail.com">kdmoon0405@gmail.com</a></span>
         <span>GitHub: <a href="https://github.com/kdmoon0405-prog" target="_blank">github.com/kdmoon0405-prog</a></span>
+        <span>Portfolio Repo: <a href="https://github.com/kdmoon0405-prog/portfolio" target="_blank">kdmoon0405-prog/portfolio</a></span>
         <span>VDSLab 학부연구생 (2025.06 – 2026.02)</span>
       </div>
     </header>
@@ -147,31 +148,36 @@
         </ul>
         <div class="links">
           <a href="https://github.com/kdmoon0405-prog/SoftReel" target="_blank">GitHub (SoftReel) →</a>
+          <a href="./projects/softreel/SoftReel_Technical_Report.pdf" target="_blank">기술 보고서 PDF →</a>
+          <a href="https://doi.org/10.5281/zenodo.24150972" target="_blank">Zenodo DOI →</a>
           <a href="https://github.com/SKT-FLY-AI-9-6/gumchulgi" target="_blank">팀 MVP Repo →</a>
         </div>
       </article>
 
       <article class="card">
         <div class="card-head">
-          <h2>2. Restoration–Anomaly Benchmark — 산업 비전 열화·복원·이상 탐지 벤치마크</h2>
-          <span class="period">2026 (졸업프로젝트)</span>
+          <h2>2. Restoration–Anomaly Benchmark — 산업 비전 영상 복원·Bank 정합·촬영 품질 제어</h2>
+          <span class="period">2026.09 – 2026.12 (졸업프로젝트 팀장)</span>
         </div>
-        <div class="role">서강대학교 전자공학과 졸업프로젝트 (팀 2) · 열화 환경 영상 복원이 결함 탐지에 미치는 영향 정량 분석</div>
+        <div class="role">서강대학교 전자공학과 디자인프로젝트(팀 2) · ×4 SR 복원의 실패 조건, Bank×Query 도메인 정합 및 스마트폰 실물 품질 제어 검증</div>
         <div class="tags">
           <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">SwinIR</span>
-          <span class="tag">PatchCore</span><span class="tag">MVTec AD</span><span class="tag">VisA PCB</span>
+          <span class="tag">PatchCore</span><span class="tag">FAISS</span><span class="tag">MVTec AD</span><span class="tag">VisA PCB</span>
         </div>
         <div class="metrics">
-          <div class="metric"><div class="k">벤치마크 파이프라인</div><div class="v">Degradation → SR → AD</div></div>
-          <div class="metric"><div class="k">복원 개선 사례 (56px)</div><div class="v">AU-PRO 0.49 → 0.85</div></div>
-          <div class="metric"><div class="k">실물 검증</div><div class="v">실제 그래픽카드 PCB 촬영</div></div>
+          <div class="metric"><div class="k">Bank×Query 정합 (Screw)</div><div class="v">AUROC 0.671 → 0.916</div></div>
+          <div class="metric"><div class="k">VisA PCB 경량화·보존</div><div class="v">103.5 → 1 GiB · 324성분 100%</div></div>
+          <div class="metric"><div class="k">PCB q0.99 미검 전환</div><div class="v">29% → 46% (+17%p)</div></div>
+          <div class="metric"><div class="k">실물 50장 정렬·가시성</div><div class="v">32.6% → 82.6% · 0→5/10</div></div>
         </div>
         <ul>
-          <li>열화 조건에서 영상 복원이 화질 지표뿐 아니라 실제 이상 탐지기의 결함 판정 근거를 보존하는지 검증하는 재현형 파이프라인(146 Commits) 구축.</li>
-          <li>MVTec AD·VisA PCB 공개 벤치마크와 스마트폰 직접 촬영 그래픽카드 PCB 기판(대체 조명 조건 포함)을 통합 평가.</li>
+          <li>Hazelnut pooled AU-PRO 개선(0.819→0.843) 속 개별 결함 30/70장(42.9%) 악화와 LR 노이즈(σ15) 순위 역전을 규명하고, 28조건 교차 실험으로 PSNR(+2.4 dB)보다 정상 Bank–입력 도메인 정합이 탐지 분리도를 좌우함을 입증.</li>
+          <li>VisA PCB 1,101장에 224 네이티브 타일링을 적용해 324개 결함 성분 100% 보존 및 Bank 99% 경량화(103.5→1 GiB)를 달성하고, q0.99 고정 운영점의 미검 리스크를 실증.</li>
+          <li>스마트폰·이중 조명(L0/L1) 품질 게이트(v0.3)·조건부 대체 촬영(C2)·동일 조명 정렬 시제품을 구현해 별도 50장 평가 및 블라인드 2인 판독 수행.</li>
         </ul>
         <div class="links">
           <a href="https://github.com/kdmoon0405-prog/restoration-anomaly-benchmark" target="_blank">GitHub Repo →</a>
+          <a href="./projects/restoration-anomaly-benchmark/results/report/team-2-a0-poster-final.pdf" target="_blank">최종 A0 포스터 PDF →</a>
         </div>
       </article>
 
@@ -187,9 +193,10 @@
         </div>
         <ul>
           <li>무거운 AI 추론 서버를 Spring Boot 메인 백엔드와 분리하고 <code>PROVIDER=mock/real</code> 추상화로 BE·FE 팀과 병렬 개발.</li>
-          <li>한·영 혼합 교재 OCR 모듈과 출력 규칙 고정 프롬프트 기반 유사 문장 생성 API를 구현해 1박 2일 내 End-to-End 파이프라인 완성 및 <strong>우수상</strong> 수상.</li>
+          <li>한·영 혼합 교재 OCR 모듈(<code>/internal/v1/ocr</code>)과 출력 규칙 고정 프롬프트 기반 유사 문장 생성 API(<code>/internal/v1/text/similar</code>)를 구현해 1박 2일 내 End-to-End 파이프라인 완성 및 <strong>우수상</strong> 수상.</li>
         </ul>
         <div class="links">
+          <a href="https://github.com/kdmoon0405-prog/portfolio/tree/main/projects/ddobak-ai" target="_blank">정리 코드 보기 →</a>
           <a href="https://github.com/Tech4Good-Team6-Jude/AI" target="_blank">AI Repo →</a>
           <a href="https://github.com/Tech4Good-Team6-Jude/BE" target="_blank">BE Repo →</a>
           <a href="https://github.com/Tech4Good-Team6-Jude/FE" target="_blank">FE Repo →</a>
@@ -216,7 +223,7 @@
           <li>역비례 투영 특성을 반영한 비선형 역함수 모델 <code>d = a/(z_med + b) + c</code>로 선형 대비 오차율 65% 추가 절감(14.359→5.031cm).</li>
         </ul>
         <div class="links">
-          <a href="./projects/semiconductor-elite-depth/README.md">상세 프로젝트 문서 →</a>
+          <a href="https://github.com/kdmoon0405-prog/portfolio/tree/main/projects/semiconductor-elite-depth" target="_blank">상세 프로젝트 문서 →</a>
         </div>
       </article>
     </section>
@@ -230,16 +237,17 @@
       <article class="card">
         <div class="card-head">
           <h2>1. 열화 환경에서 영상 복원이 산업 이상 탐지에 미치는 영향 연구</h2>
-          <span class="period">2025.06 – 2026.11</span>
+          <span class="period">2025.06 – 2026.12</span>
         </div>
-        <div class="role">VDSLab 학부연구생 선행 재현 실험 → 졸업프로젝트 벤치마크 확장</div>
+        <div class="role">VDSLab 학부연구생 선행 재현 실험 → 졸업프로젝트 벤치마크·실물 시제품 확장 (팀장)</div>
         <ul>
-          <li><strong>연구 질문:</strong> 저해상도·열화 환경에서 SR/영상 복원 모델이 화질 지표를 높일 때, PatchCore 등 이상 탐지기의 패치 통계와 결함 국소화 근거는 보존되는가?</li>
-          <li><strong>선행 발견 (VDSLab):</strong> SRCNN·EDSR을 PyTorch로 직접 구현해 재현한 결과, SRCNN은 평균 텍스처 덧입힘으로 패치 통계를 훼손해 AUROC를 하락시켰고, 깊은 residual 구조의 EDSR에서만 결함 위치 추정이 소폭 개선됨을 확인.</li>
-          <li><strong>졸업프로젝트 확장:</strong> MVTec AD·VisA PCB 및 실물 그래픽카드 PCB 기판에서 <code>degradation → restoration → anomaly detector</code> 통제 실험을 구축해 56px 입력 SwinIR x4 AU-PRO 0.49→0.85 회복 사례와 실패 조건을 정량 비교.</li>
+          <li><strong>연구 질문:</strong> 저해상도·노이즈·저조도 환경에서 SR 복원으로 화질 지표가 오를 때, 이상 탐지기(PatchCore)의 패치 통계와 고정 운영점(q0.99) 판정은 실제로 개선되는가?</li>
+          <li><strong>선행 발견 (VDSLab):</strong> SRCNN·EDSR을 PyTorch로 구현·재현해 얕은 SRCNN이 평균 텍스처 덧입힘으로 패치 통계를 훼손하고 AUROC를 하락시킴을 확인.</li>
+          <li><strong>졸업프로젝트 확장:</strong> Hazelnut 개별 악화 30/70장(42.9%)·σ15 역전 규명, 28조건 Bank×Query 도메인 정합(Screw AUROC 0.671→0.916 / Bicubic Bank에 PSNR +2.4 dB SwinIR 적용 시 0.934→0.726), VisA PCB 224 타일링 324성분 보존·103.5→1 GiB 경량화·q0.99 미검 29%→46% 규명, 스마트폰 50장 정렬 32.6%→82.6%(개발 변형) 및 블라인드 2인 판독 수행.</li>
         </ul>
         <div class="links">
           <a href="https://github.com/kdmoon0405-prog/restoration-anomaly-benchmark" target="_blank">GitHub Repo →</a>
+          <a href="./projects/restoration-anomaly-benchmark/results/report/team-2-a0-poster-final.pdf" target="_blank">최종 A0 포스터 PDF →</a>
         </div>
       </article>
 
@@ -255,7 +263,7 @@
           <li><strong>결과 및 한계:</strong> 0.4–2.0m 테스트셋 MAE 15.1→8.0cm(47%↓), RMSE 27.3→10.4cm(62%↓), Max Error 79.9→20.1cm(75%↓). 0.3m 초근접 구간의 초점·그림자 한계 분석 및 구간별 모델링 향후 과제 도출.</li>
         </ul>
         <div class="links">
-          <a href="./projects/semiconductor-elite-depth/README.md">상세 연구 문서 →</a>
+          <a href="https://github.com/kdmoon0405-prog/portfolio/tree/main/projects/semiconductor-elite-depth" target="_blank">상세 연구 문서 →</a>
         </div>
       </article>
 
@@ -272,6 +280,8 @@
         </ul>
         <div class="links">
           <a href="https://github.com/kdmoon0405-prog/SoftReel" target="_blank">GitHub Repo →</a>
+          <a href="./projects/softreel/SoftReel_Technical_Report.pdf" target="_blank">기술 보고서 PDF →</a>
+          <a href="https://doi.org/10.5281/zenodo.24150972" target="_blank">Zenodo DOI →</a>
         </div>
       </article>
 
@@ -282,7 +292,7 @@
         </div>
         <ul>
           <li><strong>Sentaurus TCAD &amp; 회로 설계:</strong> MOSFET(2μm→50nm 스케일링) Vth·DIBL(약 63mV/V)·SS 및 더블게이트 단채널 효과 완화 분석, PN 접합 내부 전위·Zener 항복 이론 대조, Cadence Virtuoso·MATLAB 계측 분석.</li>
-          <li><strong>또박또박 (해커톤 우수상):</strong> EasyOCR·faster-whisper·edge-tts·Gemini API를 FastAPI 추론 서버로 분리·모듈화 (<a href="https://github.com/Tech4Good-Team6-Jude/AI" target="_blank">AI Repo</a>).</li>
+          <li><strong>또박또박 (해커톤 우수상):</strong> EasyOCR·faster-whisper·edge-tts·Gemini API를 FastAPI 추론 서버로 분리·모듈화 (<a href="https://github.com/kdmoon0405-prog/portfolio/tree/main/projects/ddobak-ai" target="_blank">정리 코드</a> · <a href="https://github.com/Tech4Good-Team6-Jude/AI" target="_blank">AI Repo</a>).</li>
         </ul>
       </article>
     </section>
@@ -301,7 +311,7 @@
         <h3 class="section-title">핵심 기술 스택</h3>
         <div class="tags">
           <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">OpenCV</span>
-          <span class="tag">ONNX</span><span class="tag">CUDA</span><span class="tag">FFmpeg</span>
+          <span class="tag">ONNX</span><span class="tag">CUDA</span><span class="tag">FAISS</span><span class="tag">FFmpeg</span>
           <span class="tag">FastAPI</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span>
           <span class="tag">Flutter</span><span class="tag">Sentaurus TCAD</span><span class="tag">MATLAB</span>
           <span class="tag">Cadence Virtuoso</span>

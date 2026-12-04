@@ -2,7 +2,7 @@
 
 “**지표가 좋아 보이는 것과 실제 후단 판정·물리적 진실에 부합하는 것은 다르다**”는 문제의식을 바탕으로, 가설 설정 → 재현 실험 → 원인 규명 → 정량 검증으로 이어진 연구 프로젝트를 정리했습니다.
 
-- **메인 허브로 돌아가기:** [README.md](../README.md)
+- **메인 허브로 돌아가기:** [README.md](../README.md) · **웹 포트폴리오:** [kdmoon0405-prog.github.io/portfolio](https://kdmoon0405-prog.github.io/portfolio/#research)
 - **취업·인턴 지원용 보기:** [career/README.md](../career/README.md)
 
 ---
@@ -15,20 +15,21 @@
 ---
 
 ## 1. 열화 환경에서 영상 복원이 산업 이상 탐지에 미치는 영향 연구
-- **연속성:** VDSLab 학부연구생(2025.06 – 2026.02) → 졸업프로젝트(2026, 팀 2)
-- **코드 & 문서:** [정리 폴더](../projects/restoration-anomaly-benchmark/README.md) · [원본 Repo](https://github.com/kdmoon0405-prog/restoration-anomaly-benchmark)
+- **연속성:** VDSLab 학부연구생(2025.06 – 2026.02) → 졸업프로젝트(2026.09 – 2026.12, 팀 2 팀장)
+- **코드 & 문서:** [정리 폴더](../projects/restoration-anomaly-benchmark/README.md) · [최종 A0 포스터 PDF](../projects/restoration-anomaly-benchmark/results/report/team-2-a0-poster-final.pdf) · [원본 Repo](https://github.com/kdmoon0405-prog/restoration-anomaly-benchmark)
 
 ### 연구 질문 (Research Question)
-> 저해상도·열화 환경에서 초해상도(SR) 및 영상 복원 모델을 적용하면 화질 지표는 상승하지만, 이상 탐지기(PatchCore 등)가 의존하는 패치 통계와 결함 국소화 근거는 보존되는가, 아니면 훼손되는가?
+> 저해상도·노이즈·저조도 환경에서 초해상도(SR) 복원 모델을 적용하면 화질 지표는 상승하지만, 이상 탐지기(PatchCore)가 의존하는 패치 통계·결함 국소화 근거 및 양산 고정 운영점(q0.99) 판정은 실제로 개선되는가?
 
 ### 선행 재현 실험 (VDSLab 학부연구생)
 - SRCNN, EDSR 논문을 PyTorch로 직접 구현해 저해상도 결함 검출 보조 실험을 재현.
 - **반직관적 발견:** 얕은 구조의 SRCNN은 학습 데이터의 평균 텍스처를 덧입혀 패치 단위 통계를 훼손하고 AUROC를 하락시켰으며, 깊은 residual 구조의 EDSR에서만 결함 위치 추정이 소폭 개선됨을 확인.
 
-### 졸업프로젝트 확장 및 실험 설계
-- 결정론적 열화 → 선택적 복원 → 이상 탐지 → 정량 평가(`AU-PRO` 등)로 이어지는 통제 벤치마크 파이프라인 구축.
-- **벤치마크 & 실물 검증:** MVTec AD, VisA PCB 데이터셋 및 스마트폰 직접 촬영 실제 그래픽카드 PCB 기판(조명 변화 포함)에서 복원 전후 Anomaly Map 변화 분석.
-- **핵심 관찰:** 56 px 열화 입력에서 원본 Anomaly Map 기준 AU-PRO 0.49 → SwinIR x4 복원 적용 시 AU-PRO 0.85로 개선된 사례와 복원 실패 조건을 함께 정량 비교.
+### 졸업프로젝트 확장 및 주요 정량 발견
+- **이중 검증(Pooled vs Per-Image) 및 노이즈 역전:** Hazelnut에서 SwinIR은 pooled AU-PRO를 `0.819 → 0.843`으로 높였으나 결함 **30/70장(42.9%)**은 영상별 성능이 하락(`suppression` 14 · `geometry candidate` 16)했고, LR 노이즈(`σ15`)에서는 Hazelnut·Screw 전 반복에서 Bicubic보다 낮았다. RRDB-PSNR vs RRDB-ESRGAN 비교는 5,000회 paired bootstrap 95% CI가 `[-0.0009, +0.0140]`으로 0을 포함해 우열을 유보했다.
+- **Bank × Query 도메인 정합성(28조건):** Screw(seed 11, 256 fit)에서 SwinIR 입력에 SwinIR Bank를 맞추면 **Image AUROC `0.671 → 0.916` (+0.245)**, pooled AU-PRO `0.853 → 0.938` (paired `+0.076`, 95% CI `[0.057, 0.097]`)으로 도약한 반면, Bicubic Bank에 PSNR +2.44 dB 높은 SwinIR 입력 적용 시 `0.934 → 0.726`으로 하락해 도메인 일치가 복원 화질보다 탐지 분리도를 좌우함을 규명했다.
+- **고해상도 VisA PCB 타일링 및 운영점 검증:** 224×224 네이티브 타일링으로 **324개 8-연결 결함 성분을 100% 보존**하고 Bank 용량을 **`103.503 → 1.000 GiB` (99% 경량화)**했으며, `q0.99` 고정 운영점에서 SwinIR의 미검이 `29% → 46% (+17%p)` 증가함을 포착했다.
+- **실물 기판 시제품 및 블라인드 2인 판독:** 스마트폰·이중 조명(`L0/L1`) 별도 평가 세션 50장(평가 46장, 23사이클)에서 동일 조명 참조 정렬(개발 변형)로 정렬 성공률 `32.6% → 82.6%`, 의도적 열화 10쌍의 2인 합의 가시성 `0/10 → 5/10`을 확인했으며, 단일 기판·개발 변형·작은 이물 최대 영역 위치 일치(3/9)의 한계를 명확히 분리해 기록했다.
 
 ---
 
@@ -52,8 +53,8 @@
 ---
 
 ## 3. SoftReel — 국제 방송 표준(ITU-R BT.1702-3) 기반 광과민성 자극 검출 및 비파괴 국소 보정
-- **기간 / 산출물:** 2026.07 – 2026.11 | SKT FLY AI 9기 | **Zenodo 기술 보고서 (`DOI: 10.5281/zenodo.24150972`)**
-- **코드 & 문서:** [정리 폴더](../projects/softreel/README.md) · [원본 Repo](https://github.com/kdmoon0405-prog/SoftReel)
+- **기간 / 산출물:** 2026.07 – 2026.11 | SKT FLY AI 9기 | **Zenodo 기술 보고서 ([`DOI: 10.5281/zenodo.24150972`](https://doi.org/10.5281/zenodo.24150972))**
+- **코드 & 문서:** [정리 폴더](../projects/softreel/README.md) · [기술 보고서 PDF](../projects/softreel/SoftReel_Technical_Report.pdf) · [개인 Repo](https://github.com/kdmoon0405-prog/SoftReel)
 
 ### 연구적 기여
 - **판정기와 보정기의 독립 검증:** 보정 필터가 자기 결과를 평가하는 순환 오류를 막기 위해 검출 엔진을 분리하고, EA IRIS(합성 20/24, 실제 17/19 일치) 및 Trace RERC ITU 정답 코퍼스(126/138, 특이도 98.3%)로 외부 교차 검증 수행.
@@ -64,7 +65,7 @@
 
 ## 4. 또박또박 — 학습 지원용 멀티모달 AI 추론 파이프라인 (해커톤 우수상)
 - **기간 / 성과:** 2026.07 | 하나금융×SKT FLY AI 해커톤 **우수상**
-- **코드 & 문서:** [정리 폴더](../projects/ddobak-ai/README.md) · [원본 Repo](https://github.com/Tech4Good-Team6-Jude/AI)
+- **코드 & 문서:** [정리 폴더](../projects/ddobak-ai/README.md) · [AI](https://github.com/Tech4Good-Team6-Jude/AI) · [BE](https://github.com/Tech4Good-Team6-Jude/BE) · [FE](https://github.com/Tech4Good-Team6-Jude/FE)
 - **핵심:** EasyOCR, faster-whisper, edge-tts, Gemini API를 독립 추론 서버(FastAPI)로 모듈화하고, `mock/real` 추상화 및 구조화 프롬프트로 제한 시간 내 재현 가능한 프로토타입 구축.
 
 ---
