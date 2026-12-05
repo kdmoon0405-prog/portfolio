@@ -33,7 +33,7 @@
 | **1. Restoration–Anomaly Benchmark** | 졸업프로젝트 (팀 2, 팀장) · 2026 | ×4 영상 복원·정상 특징 Bank 도메인 정합·스마트폰 촬영 품질 제어가 산업 이상 탐지에 미치는 영향 검증 | Hazelnut 개별 악화 42.9%(30/70)·노이즈 σ15 역전 규명, **Screw Bank 정합 AUROC 0.671→0.916 (+0.245)**, **VisA PCB 324성분 100% 보존·Bank 103.5→1 GiB(99%↓)**·q0.99 미검 29%→46%, **실물 50장 정렬 32.6%→82.6%**·블라인드 가시성 0→5/10 | [정리 폴더](./projects/restoration-anomaly-benchmark/README.md) · [최종 포스터 PDF](./projects/restoration-anomaly-benchmark/results/report/team-2-a0-poster-final.pdf) · [원본 Repo](https://github.com/kdmoon0405-prog/restoration-anomaly-benchmark) |
 | **2. SoftReel** | SKT FLY AI 9기 (열정 6팀) · 2026.07–11 | ITU-R BT.1702-3 기반 숏폼 광과민성(PSE) 검출 및 비파괴 국소 보정 파이프라인 | 코퍼스 16편·실사 21편 오탐/미검출 0, 실사 209편 중 187편(89.5%) 적합 전환, 색감 보존 99.6%, **GPU 8.7 ms/frame (10.9배 가속)**, **Zenodo DOI 등재** | [정리 폴더](./projects/softreel/README.md) · [기술 보고서 PDF](./projects/softreel/SoftReel_Technical_Report.pdf) · [개인 Repo](https://github.com/kdmoon0405-prog/SoftReel) · [팀 MVP](https://github.com/SKT-FLY-AI-9-6/gumchulgi) |
 | **3. 또박또박 (Tech4Good 6조)** | 하나금융×SKT FLY AI 해커톤 · 2026.07 | 읽기 어려움 아동용 OCR·유사 문장 생성·음성 채점 멀티모달 AI 추론 서버 | **해커톤 우수상**, FastAPI 추론 서버 분리 및 `PROVIDER=mock/real` 추상화 병렬 개발, EasyOCR·Gemini API 연동 | [정리 폴더](./projects/ddobak-ai/README.md) · [AI](https://github.com/Tech4Good-Team6-Jude/AI) · [BE](https://github.com/Tech4Good-Team6-Jude/BE) · [FE](https://github.com/Tech4Good-Team6-Jude/FE) |
-| **4. 단안 카메라 근거리 거리 측정** | 반도체 엘리트 프로젝트 (팀장) · 2025.09–12 | Depth Anything V2 출력의 비선형 역함수 물리 거리 캘리브레이션 | **학과 학술제 동상 · KCS 2026 포스터 발표**, 테스트셋(0.4–2.0m) **MAE 15.1→8.0 cm (47%↓)**, RMSE 27.3→10.4 cm (62%↓) | [정리 폴더](./projects/semiconductor-elite-depth/README.md) |
+| **4. 단안 카메라 근거리 거리 측정** | 반도체 엘리트 프로젝트 (팀장) · 2025.09–12 | Depth Anything V2 출력의 비선형 역함수 물리 거리 캘리브레이션 | **학과 학술제 장려상 · KCS 2026 포스터 발표**, 테스트셋(0.4–2.0m) **MAE 15.1→8.0 cm (47%↓)**, RMSE 27.3→10.4 cm (62%↓) | [정리 폴더](./projects/semiconductor-elite-depth/README.md) |
 
 ---
 
@@ -42,7 +42,7 @@
 - **2026** — KCS 2026 (한국반도체학술대회) 포스터 발표 (*Enhancing Monocular Distance Accuracy by Relative Depth Scaling and Intrinsic Parameter Estimation*)
 - **2026** — Zenodo 기술 보고서 등재 ([`DOI: 10.5281/zenodo.24150972`](https://doi.org/10.5281/zenodo.24150972), SoftReel)
 - **2026.07** — 하나금융×SKT FLY AI 해커톤 (2026 TECH4GOOD HACKATHON) **우수상** (또박또박)
-- **2025.12** — 서강대학교 전자공학과 학술제 **동상** (반도체 엘리트 프로젝트)
+- **2025.12** — 서강대학교 전자공학과 학술제 **장려상** (반도체 엘리트 프로젝트)
 - **2025.06 – 2026.02** — 서강대학교 Vision & Display Systems Lab (VDSLab) 학부연구생
 
 ## 기술 스택
